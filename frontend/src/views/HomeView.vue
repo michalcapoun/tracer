@@ -140,7 +140,7 @@ async function signOut() {
 
     <div v-if="store.loading" class="empty">Načítám…</div>
 
-    <!-- Smazané -->
+    <!-- Trash -->
     <template v-else-if="tab === 'trash'">
       <div v-if="store.trash.length === 0" class="empty">Koš je prázdný.</div>
       <ul v-else class="trip-list">
@@ -167,7 +167,7 @@ async function signOut() {
       {{ search.trim() ? 'Žádný výlet neodpovídá vyhledávání.' : tab === 'planned' ? 'Žádné plánované výlety.' : 'Žádná historie výletů.' }}
     </div>
 
-    <!-- Plánované: jedna skupina bez roku; Historie: skupiny po letech -->
+    <!-- Planned: one group without a year; History: groups by year -->
     <div v-else class="year-groups">
       <div v-for="group in groupedByYear" :key="group.year" class="year-group">
         <div v-if="group.year" class="year-label">{{ group.year }}</div>
