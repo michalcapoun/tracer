@@ -3,6 +3,7 @@ import { ref, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { tripsApi, isMapyLink, isPast, toTripPayload, type Trip, type TripForm } from '../lib/api'
 import { useTripsStore } from '../stores/trips'
+import TripMap from '../components/TripMap.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -93,6 +94,8 @@ async function deleteTrip() {
     </header>
 
     <div class="content">
+      <TripMap v-if="trip.mapy_link" :link="trip.mapy_link" />
+
       <div class="meta-card">
         <div class="field">
           <label>Název výletu</label>
