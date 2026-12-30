@@ -35,7 +35,7 @@ export async function handler(req: Request): Promise<Response> {
   for (let hop = 0; hop < 3; hop++) {
     const code = shortCode(url)
     if (!code) return json({ url: url.href })
-    const response = await fetch(`https://mapy.cz/s/${code}`, { redirect: 'manual' })
+    const response = await fetch(`https://mapy.com/s/${code}`, { redirect: 'manual' })
     await response.body?.cancel()
     const next = parseMapyUrl(response.headers.get('location'))
     if (!next) break
