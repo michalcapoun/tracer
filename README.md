@@ -11,6 +11,7 @@ Osobní archiv výletů. Ukládá trasy naplánované na [Mapy.com](https://mapy
 - **Historie** — proběhlé výlety seskupené podle roku
 - **Smazané** — koš: výlet jde 30 dní obnovit nebo trvale smazat, pak
   z koše zmizí; aplikace sama koš z databáze neuklízí
+- Mapa s trasou v detailu výletu, který má odkaz z Mapy.com
 - Odkaz do Mapy.com pro přeplánování trasy
 - Kopírování výletu
 - Hledání podle názvu
@@ -29,6 +30,8 @@ Osobní archiv výletů. Ukládá trasy naplánované na [Mapy.com](https://mapy
 - [Vercel](https://vercel.com) — hosting
 
 Schéma databáze a pg_cron joby se spravují v Supabase dashboardu, v repu nejsou.
+V repu je edge funkce `supabase/functions/mapy-link`, která převádí krátké odkazy
+Mapy.com na plné; bez jejího nasazení se mapa u krátkých odkazů nenačte.
 
 ## Lokální vývoj
 
